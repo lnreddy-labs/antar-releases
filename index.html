@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTAR — Native Diff, Merge &amp; Synchronization Workbench</title>
+  <meta name="description" content="ANTAR is a fast, local-first, cross-platform desktop workbench for comparing files, folders, structured data, >1 GB binaries, and Git repositories. Built with C#, .NET, and CushtyUI.">
+  <meta name="theme-color" content="#0A0D12">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ANTAR — Native Diff, Merge &amp; Synchronization Workbench">
+  <meta property="og:description" content="Compare 1M-line files, >1 GB binaries, nested folders, JSON/XML/YAML/TOML/CSV/SQL, and Git repos in a single 17 MB NativeAOT binary.">
+  <meta property="og:url" content="https://lnreddy-labs.github.io/antar-releases/">
+  <meta property="og:image" content="https://lnreddy-labs.github.io/antar-releases/assets/screenshots/file_diff.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ANTAR — Native Diff, Merge &amp; Synchronization Workbench">
+  <meta name="twitter:description" content="Fast, local-first desktop diff, 3-way merge, and safe folder sync workbench for Linux, Windows, and macOS.">
+  <meta name="twitter:image" content="https://lnreddy-labs.github.io/antar-releases/assets/screenshots/file_diff.png">
+
+  <link rel="canonical" href="https://lnreddy-labs.github.io/antar-releases/">
+  <link rel="icon" type="image/svg+xml" href="assets/antar.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="ANTAR Home">
+        <img src="assets/antar.svg" alt="" width="28" height="28" class="brand-logo">
+        <span class="brand-name">ANTAR</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#workbench" class="nav-link">Workbench</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#performance" class="nav-link">Performance</a>
+        <a href="#downloads" class="nav-link">Downloads</a>
+        <a href="#git-setup" class="nav-link">Git &amp; CLI</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/lnreddy-labs/antar-releases" class="btn btn-ghost btn-sm" id="nav-github-btn" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Releases</span>
+        </a>
+        <a href="#downloads" class="btn btn-primary btn-sm" id="nav-download-btn">Download</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Diff, merge, and sync at native speed.</h1>
+          <p class="hero-subtitle">
+            A local-first desktop workbench built with C#, modern .NET, and CushtyUI.
+            Compare 1M-line source files, &gt;1&nbsp;GB binaries, deeply nested folders, structured configs, and Git repositories in a single 17&nbsp;MB NativeAOT binary.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#downloads" class="btn btn-primary btn-lg" id="hero-download-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="hero-download-label">Download ANTAR</span>
+            </a>
+            <a href="https://github.com/lnreddy-labs/antar-releases" class="btn btn-secondary btn-lg" id="hero-github-btn" target="_blank" rel="noopener noreferrer">
+              Release Notes
+            </a>
+          </div>
+
+          <p class="hero-meta" id="hero-meta">
+            <span id="release-version-label">v0.1.0</span> · Linux, Windows &amp; macOS · Zero telemetry · 100% local-first
+          </p>
+        </div>
+
+        <!-- Interactive Workbench Showcase -->
+        <div class="showcase" id="workbench">
+          <div class="showcase-tabs" role="tablist" aria-label="ANTAR workspace views">
+            <button type="button" role="tab" class="showcase-tab is-active" id="tab-file" aria-selected="true" aria-controls="panel-showcase" data-shot="file">File Diff</button>
+            <button type="button" role="tab" class="showcase-tab" id="tab-folder" aria-selected="false" aria-controls="panel-showcase" data-shot="folder">Folder Sync</button>
+            <button type="button" role="tab" class="showcase-tab" id="tab-merge" aria-selected="false" aria-controls="panel-showcase" data-shot="merge">3-Way Merge</button>
+            <button type="button" role="tab" class="showcase-tab" id="tab-data" aria-selected="false" aria-controls="panel-showcase" data-shot="data">Structured Data</button>
+            <button type="button" role="tab" class="showcase-tab" id="tab-git" aria-selected="false" aria-controls="panel-showcase" data-shot="git">Git Compare</button>
+            <button type="button" role="tab" class="showcase-tab" id="tab-binary" aria-selected="false" aria-controls="panel-showcase" data-shot="binary">Binary Hex</button>
+            <button type="button" role="tab" class="showcase-tab" id="tab-palette" aria-selected="false" aria-controls="panel-showcase" data-shot="palette">Command Palette</button>
+          </div>
+
+          <div class="window-frame" id="panel-showcase" role="tabpanel" aria-labelledby="tab-file">
+            <div class="window-stage" id="window-stage">
+              <img
+                id="showcase-image"
+                src="assets/screenshots/file_diff.png"
+                alt="ANTAR side-by-side C# file comparison with syntax highlighting, intraline diff spans, hunk copy controls, and overview minimap"
+                width="1440"
+                height="900"
+                class="showcase-img"
+                decoding="async"
+              >
+              <button type="button" class="zoom-trigger" id="zoom-trigger" aria-label="Open screenshot fullscreen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Inspect</span>
+              </button>
+            </div>
+            <div class="showcase-caption">
+              <div class="caption-text">
+                <strong id="showcase-title">Side-by-Side Syntax-Aware File Diff</strong>
+                <span id="showcase-desc">Pixel-locked virtualized scrolling, intraline word &amp; character highlights, hunk copy arrows anchored to the first changed line, overflow cues, and editable merged output.</span>
+              </div>
+              <div class="caption-keys" id="showcase-keys">
+                <kbd>F7</kbd> <kbd>F8</kbd> <span>Next / Prev Diff</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for real engineering workflows</h2>
+          <p>Beyond basic line diffing — every engine is modular, NativeAOT-compatible, and designed around developer safety and speed.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18"></path>
+                <rect x="3" y="4" width="6" height="16" rx="1"></rect>
+                <rect x="15" y="4" width="6" height="16" rx="1"></rect>
+              </svg>
+            </div>
+            <h3>Intelligent Text Comparison</h3>
+            <p>Patience/anchor splitting paired with linear-space bidirectional Myers diff. Supports side-by-side, inline, and unified views, move detection, regex/line/whitespace ignores, and syntax highlighting for 15+ languages.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                <path d="M9 14h6"></path>
+                <path d="m12 11 3 3-3 3"></path>
+              </svg>
+            </div>
+            <h3>Folder Compare &amp; Safe Sync</h3>
+            <p>Explicit-stack parallel traversal with Size, Metadata, SHA-256 Hash, and streaming Content strategies. Preview every copy, update, rename, and opt-in deletion before running — with dry-run defaults, backups, atomic writes, and one-click manifest rollback.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3"></circle>
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="18" cy="6" r="3"></circle>
+                <path d="M6 9v9a3 3 0 0 0 3 3h6"></path>
+                <path d="M18 9v6"></path>
+              </svg>
+            </div>
+            <h3>True Three-Way Merge</h3>
+            <p>Diff3 base-coordinate merge auto-merges disjoint and identical edits while never silently resolving ambiguous conflicts. Accept local, remote, both, or base, edit manually, and drop ANTAR straight into <code>git mergetool</code>.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </div>
+            <h3>Structured Data Comparison</h3>
+            <p>Native parsers for JSON (JSONPath), XML (DTD-prohibited), pure-C# YAML, TOML v1.0, RFC&nbsp;4180 CSV with composite key columns, and SQL DDL objects. Gracefully falls back to text diff on malformed input.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M7 9h2M11 9h2M15 9h2M7 13h2M11 13h2M15 13h2M7 17h10"></path>
+              </svg>
+            </div>
+            <h3>Binary &amp; Hex Inspector</h3>
+            <p>Single-pass pooled-buffer comparison with vectorized fast-skipping and coalesced difference ranges designed for &gt;1&nbsp;GB files. Paged <code>MemoryMappedFile</code> hex + ASCII viewer highlights exact differing bytes.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>Git, Search &amp; Productivity</h3>
+            <p>First-class Git repo, branch, commit, staged/unstaged, untracked, and <code>:1:/:2:/:3:</code> conflict integration via safe <code>ArgumentList</code> calls. Includes regex content search, debounced live file watching, saved sessions, checksums, and HTML/JSON/Markdown reports.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance -->
+    <section class="section section-alt" id="performance">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>Measured native performance</h2>
+            <p>Every number below is measured on Release builds on a 4-core Xeon 2.30&nbsp;GHz VM (15&nbsp;GiB RAM, .NET 10.0.15 AVX2) — reproducible via <code>Antar.Benchmarks</code>.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Benchmark dataset view">
+            <button type="button" role="tab" class="seg-btn is-active" id="bench-tab-stress" aria-selected="true" data-bench="stress">Real-Scale Stress</button>
+            <button type="button" role="tab" class="seg-btn" id="bench-tab-bdn" aria-selected="false" data-bench="bdn">BenchmarkDotNet</button>
+          </div>
+        </div>
+
+        <div class="bench-panel" id="bench-stress" role="tabpanel" aria-labelledby="bench-tab-stress">
+          <div class="bench-highlights">
+            <div class="stat">
+              <span class="stat-value">15.5×</span>
+              <span class="stat-label">Faster 100k-line file diff (1,287 → 83 ms)</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">270 MiB/s</span>
+              <span class="stat-label">1.02 GiB binary compare (1.29 MiB alloc)</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">0.32 ms</span>
+              <span class="stat-label">Random hex page seek past 1 GiB</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">&lt; 8 ms</span>
+              <span class="stat-label">Mid-flight cancellation across 1M-line / 1 GiB / 100k-file runs</span>
+            </div>
+          </div>
+
+          <div class="bench-table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Workload</th>
+                  <th>Elapsed</th>
+                  <th>Throughput / Memory</th>
+                  <th class="col-bar">Relative Scale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>TextDiff</code> 1,000,000 lines (identical fast path)</td>
+                  <td class="num">71 ms</td>
+                  <td class="num">0.14 MiB alloc</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill bar-emerald" style="width: 3%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>TextDiff</code> 100,000 lines (file I/O + diff)</td>
+                  <td class="num">83 ms</td>
+                  <td class="num">42.41 MiB alloc</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill bar-emerald" style="width: 4%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>StructuredComparer</code> JSON 100,000 objects</td>
+                  <td class="num">2,146 ms</td>
+                  <td class="num">8.1 MiB/side</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill" style="width: 28%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>DirectoryComparer</code> 100,000 files (Metadata)</td>
+                  <td class="num">2,367 ms</td>
+                  <td class="num">1.85 ms cancel</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill" style="width: 31%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>TextDiff</code> 1,000,000 lines (diffed)</td>
+                  <td class="num">3,452 ms</td>
+                  <td class="num">438.5 MiB peak WS</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill" style="width: 45%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>StructuredComparer</code> CSV 500,000 rows (keyed)</td>
+                  <td class="num">4,089 ms</td>
+                  <td class="num">13.1 MiB/side</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill" style="width: 53%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>DirectoryComparer</code> 100,000 files (SHA-256)</td>
+                  <td class="num">4,626 ms</td>
+                  <td class="num">438.0 MiB peak WS</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill" style="width: 60%"></span></span></td>
+                </tr>
+                <tr>
+                  <td><code>BinaryComparer</code> 1,044 MiB (1.02 GiB)</td>
+                  <td class="num">7,740 ms</td>
+                  <td class="num">270 MiB/s · 1.29 MiB alloc</td>
+                  <td class="col-bar"><span class="bar"><span class="bar-fill bar-blue" style="width: 100%"></span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bench-panel is-hidden" id="bench-bdn" role="tabpanel" aria-labelledby="bench-tab-bdn">
+          <div class="bench-table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>BenchmarkDotNet v0.14.0 (ShortRun, non-parallel)</th>
+                  <th>Mean</th>
+                  <th>StdDev</th>
+                  <th>Allocated</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>BinaryReadHexLines_64</code> (MemoryMappedFile)</td>
+                  <td class="num">99.50 μs</td>
+                  <td class="num">0.822 μs</td>
+                  <td class="num">38.06 KB</td>
+                </tr>
+                <tr>
+                  <td><code>DirectoryScan_1k_Metadata</code></td>
+                  <td class="num">17.70 ms</td>
+                  <td class="num">0.805 ms</td>
+                  <td class="num">3.87 MB</td>
+                </tr>
+                <tr>
+                  <td><code>JsonDiff_5kObjects</code></td>
+                  <td class="num">22.94 ms</td>
+                  <td class="num">4.659 ms</td>
+                  <td class="num">10.39 MB</td>
+                </tr>
+                <tr>
+                  <td><code>DirectoryScan_1k_Hash</code> (SHA-256)</td>
+                  <td class="num">32.76 ms</td>
+                  <td class="num">1.615 ms</td>
+                  <td class="num">6.66 MB</td>
+                </tr>
+                <tr>
+                  <td><code>TextDiff_50kLines</code></td>
+                  <td class="num">55.45 ms</td>
+                  <td class="num">7.382 ms</td>
+                  <td class="num">16.71 MB</td>
+                </tr>
+                <tr>
+                  <td><code>TextDiff_100kLines</code></td>
+                  <td class="num">85.76 ms</td>
+                  <td class="num">5.608 ms</td>
+                  <td class="num">33.73 MB</td>
+                </tr>
+                <tr>
+                  <td><code>CsvDiff_10kRows</code> (keyed)</td>
+                  <td class="num">86.05 ms</td>
+                  <td class="num">1.821 ms</td>
+                  <td class="num">25.69 MB</td>
+                </tr>
+                <tr>
+                  <td><code>BinaryCompare_16MiB</code></td>
+                  <td class="num">121.87 ms</td>
+                  <td class="num">4.078 ms</td>
+                  <td class="num">18.33 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download ANTAR</h2>
+          <p id="release-status-text">Self-contained NativeAOT desktop builds for Linux, Windows, and macOS — no .NET runtime install required.</p>
+        </div>
+
+        <div class="download-notice is-hidden" id="download-notice" role="status"></div>
+
+        <div class="download-grid">
+          <article class="download-card" id="dl-card-linux" data-os="linux">
+            <div class="dl-head">
+              <div class="dl-os">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                  <polyline points="7 11 10 13 7 15"></polyline>
+                  <line x1="12" y1="15" x2="17" y2="15"></line>
+                </svg>
+                <h3>Linux</h3>
+              </div>
+              <span class="os-badge is-hidden" id="badge-linux">Recommended</span>
+            </div>
+            <p class="dl-meta">Ubuntu 22.04+ / Debian / Fedora · x86_64 · OpenGL ES 3.0 / Vulkan</p>
+            <div class="dl-actions" id="dl-actions-linux">
+              <a href="https://github.com/lnreddy-labs/antar-releases/releases" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer">Download .deb (x64)</a>
+              <a href="https://github.com/lnreddy-labs/antar-releases/releases" class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">Portable .tar.gz</a>
+            </div>
+            <p class="dl-footnote"><code>~5.8 MiB</code> .deb · <code>~17 MB</code> native binary</p>
+          </article>
+
+          <article class="download-card" id="dl-card-windows" data-os="windows">
+            <div class="dl-head">
+              <div class="dl-os">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="8" height="8" rx="1"></rect>
+                  <rect x="13" y="3" width="8" height="8" rx="1"></rect>
+                  <rect x="3" y="13" width="8" height="8" rx="1"></rect>
+                  <rect x="13" y="13" width="8" height="8" rx="1"></rect>
+                </svg>
+                <h3>Windows</h3>
+              </div>
+              <span class="os-badge is-hidden" id="badge-windows">Recommended</span>
+            </div>
+            <p class="dl-meta">Windows 10 / 11 · x86_64 · Direct3D 11</p>
+            <div class="dl-actions" id="dl-actions-windows">
+              <a href="https://github.com/lnreddy-labs/antar-releases/releases" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer">Download .msi (x64)</a>
+              <a href="https://github.com/lnreddy-labs/antar-releases/releases" class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">Portable .zip</a>
+            </div>
+            <p class="dl-footnote">Includes <code>antar.cmd</code> shim &amp; Explorer menu option</p>
+          </article>
+
+          <article class="download-card" id="dl-card-macos" data-os="macos">
+            <div class="dl-head">
+              <div class="dl-os">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="20" x2="22" y2="20"></line>
+                </svg>
+                <h3>macOS</h3>
+              </div>
+              <span class="os-badge is-hidden" id="badge-macos">Recommended</span>
+            </div>
+            <p class="dl-meta">macOS 12+ · Apple Silicon &amp; Intel · Metal</p>
+            <div class="dl-actions" id="dl-actions-macos">
+              <a href="https://github.com/lnreddy-labs/antar-releases/releases" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer">Apple Silicon (arm64)</a>
+              <a href="https://github.com/lnreddy-labs/antar-releases/releases" class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">Intel (x64)</a>
+            </div>
+            <p class="dl-footnote">Packaged as <code>ANTAR.app</code> bundle</p>
+          </article>
+        </div>
+
+        <div class="release-links-row">
+          <a href="https://github.com/lnreddy-labs/antar-releases/releases" id="all-releases-link" target="_blank" rel="noopener noreferrer">All releases &amp; checksums</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/lnreddy-labs/antar-releases/releases" target="_blank" rel="noopener noreferrer">SHA-256 checksums</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/lnreddy-labs/antar-releases/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Git & CLI -->
+    <section class="section section-alt" id="git-setup">
+      <div class="container">
+        <div class="section-head">
+          <h2>First-class Git &amp; CLI integration</h2>
+          <p>Wire ANTAR as your default <code>git difftool</code> and <code>git mergetool</code> with deterministic exit codes, and verify every downloaded binary with SHA-256 checksums.</p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-tabs" role="tablist" aria-label="CLI examples">
+            <button type="button" role="tab" class="code-tab is-active" id="ctab-git" aria-selected="true" data-code="git">Configure Git</button>
+            <button type="button" role="tab" class="code-tab" id="ctab-cli" aria-selected="false" data-code="cli">CLI Usage</button>
+            <button type="button" role="tab" class="code-tab" id="ctab-verify" aria-selected="false" data-code="verify">Verify SHA-256</button>
+          </div>
+
+          <div class="code-body">
+            <button type="button" class="copy-btn" id="copy-code-btn" aria-label="Copy command snippet">Copy</button>
+
+            <pre id="code-git" role="tabpanel" aria-labelledby="ctab-git"><code><span class="c-muted"># Print the exact config commands for your installed binary path</span>
+antar --print-git-config
+
+<span class="c-muted"># Or configure globally in ~/.gitconfig</span>
+git config --global diff.tool antar
+git config --global difftool.prompt false
+git config --global difftool.antar.cmd 'antar --difftool --wait --left "$LOCAL" --right "$REMOTE"'
+
+git config --global merge.tool antar
+git config --global mergetool.antar.cmd 'antar --mergetool --wait --base "$BASE" --left "$LOCAL" --right "$REMOTE" --output "$MERGED"'
+git config --global mergetool.antar.trustExitCode true</code></pre>
+
+            <pre id="code-cli" class="is-hidden" role="tabpanel" aria-labelledby="ctab-cli"><code><span class="c-muted"># Compare two files, folders, or structured configs</span>
+antar --mode file --left old.cs --right new.cs
+antar --mode folder --left ./staging --right ./prod
+antar --mode data --left config.a.json --right config.b.json
+antar --mode binary --left firmware-v1.bin --right firmware-v2.bin
+
+<span class="c-muted"># Three-way merge with custom titles &amp; exit codes (0=saved, 1=aborted, 2=bad args)</span>
+antar --mergetool --wait \
+  --base base.cs --left ours.cs --right theirs.cs \
+  --title-left "LOCAL (HEAD)" --title-right "INCOMING" \
+  --output merged.cs
+
+<span class="c-muted"># Headless verification &amp; screenshot capture</span>
+antar --headless --mode file --left a.cs --right b.cs --check --shot diff.png</code></pre>
+
+            <pre id="code-verify" class="is-hidden" role="tabpanel" aria-labelledby="ctab-verify"><code><span class="c-muted"># Download SHA256SUMS.txt alongside your release archive, then verify:</span>
+
+<span class="c-muted"># Linux / macOS</span>
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+<span class="c-muted"># Windows (PowerShell)</span>
+Get-FileHash .\antar-*-win-x64.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt | Select-String "win-x64"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-first safety strip -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="safety-band">
+          <div class="safety-intro">
+            <h2>Local-first. Safe by default.</h2>
+            <p>Your source code and production configs never leave your machine. Every destructive operation is explicit, backed up, and reversible.</p>
+          </div>
+          <ul class="safety-list">
+            <li>Zero telemetry &amp; zero network calls</li>
+            <li><code>DryRun = true</code> &amp; opt-in deletes for sync</li>
+            <li>Atomic temp-file writes with rollback manifests</li>
+            <li>Path traversal &amp; symlink cycle guards</li>
+            <li>Safe Git <code>ArgumentList</code> (no shell injection)</li>
+            <li>DTD-prohibited XML &amp; XSS-escaped HTML reports</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/antar.svg" alt="" width="22" height="22">
+        <span>ANTAR</span>
+        <span class="footer-note">Built with C#, .NET 10 &amp; <a href="https://github.com/Geevo/CushtyUI" target="_blank" rel="noopener noreferrer">CushtyUI</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/lnreddy-labs/antar-releases" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/lnreddy-labs/antar-releases#features" target="_blank" rel="noopener noreferrer">Features</a>
+        <a href="https://github.com/lnreddy-labs/antar-releases#performance" target="_blank" rel="noopener noreferrer">Benchmarks</a>
+        <a href="https://github.com/lnreddy-labs/antar-releases/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Notices</a>
+        <a href="https://github.com/lnreddy-labs/antar-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/lnreddy-labs/antar-releases/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size screenshot preview" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img src="assets/screenshots/file_diff.png" alt="ANTAR screenshot preview" id="lightbox-img">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
