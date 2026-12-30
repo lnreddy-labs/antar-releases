@@ -316,9 +316,15 @@
       if (statusText) {
         statusText.textContent = `Latest release: ${tag} — self-contained NativeAOT desktop builds for Linux, Windows, and macOS.`;
       }
+      const shaLink = document.getElementById("sha256-sums-link");
+      const checksumsAsset = assets.find((a) => (a.name || "").toLowerCase() === "sha256sums.txt");
       if (allReleasesLink && release.html_url) {
         allReleasesLink.href = release.html_url;
         allReleasesLink.textContent = `Release notes for ${tag}`;
+      }
+      if (shaLink && checksumsAsset?.browser_download_url) {
+        shaLink.href = checksumsAsset.browser_download_url;
+        shaLink.textContent = `SHA256SUMS.txt (${tag})`;
       }
 
       const findAsset = (pred) => assets.find((a) => pred((a.name || "").toLowerCase()));
